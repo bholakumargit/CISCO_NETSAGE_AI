@@ -98,4 +98,4 @@ This evaluation measures the rule-based diagnosis against the expected faults in
 
 ## 👨‍💻 Author
 
-**Vikash Kumar**
+**Bhola Kumar**
