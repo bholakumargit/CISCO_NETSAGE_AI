@@ -1,0 +1,31 @@
+case_id,issue_type,symptom,evidence,expected_fault,osi_layer,concept,severity
+C001,VLAN,PC in VLAN 20 gets IP but cannot ping another VLAN; gateway ping fails,show vlan brief: VLAN 20 absent on access switch; interface Gi0/1 assigned VLAN 20,VLAN 20 is missing,Layer 2,VLAN,High
+C002,Gateway,PC receives 192.168.10.25/24 but cannot reach any remote network,ipconfig: gateway 192.168.11.1; PC address 192.168.10.25/24,Incorrect default gateway on PC,Layer 3,Default Gateway,High
+C003,DHCP,Clients remain on 169.254.x.x addresses,show ip dhcp binding: no bindings; show run: DHCP pool network is 192.168.30.0 255.255.255.0 while SVI is 192.168.40.1/24,DHCP pool uses the wrong network,Layer 3,DHCP,High
+C004,DNS,PC can ping 8.8.8.8 but cannot open example.com,ipconfig /all: DNS server 192.168.50.99; DNS service is configured on 192.168.50.10,PC points to the wrong DNS server,Layer 7,DNS,Medium
+C005,Routing,Two LANs can reach their gateways but cannot communicate,show ip route: route to 10.20.0.0/24 is missing,Missing route to remote LAN,Layer 3,Routing,High
+C006,ACL,Users can reach gateway but HTTP traffic to server times out,show access-lists: deny tcp any host 10.10.30.20 eq 80,ACL blocks required HTTP traffic,Layer 4,ACL,High
+C007,NAT,Inside users reach internal services but internet access fails,show ip nat translations: empty; show run: overload configured on wrong outside interface,PAT is applied to the wrong outside interface,Layer 3,NAT,High
+C008,Wireless,Guest clients receive addresses but cannot reach the internet,show vlan brief: guest VLAN exists; show ip route: no default route on guest gateway,Guest gateway has no usable default route,Layer 3,Wireless,Medium
+C009,Interface,A connected PC suddenly loses network access,show interfaces Gi0/3: administratively down,Access interface is shut down,Layer 1/2,Interface State,High
+C010,Trunk,VLAN 30 works locally but fails across two switches,"show interfaces trunk: VLANs allowed 10,20; VLAN 30 absent",VLAN 30 is not allowed on the trunk,Layer 2,Trunk,High
+C011,Mask,Host can reach local devices but not the expected subnet,PC mask 255.255.255.128; design requires /24,Incorrect subnet mask,Layer 3,Subnetting,Medium
+C012,Duplicate IP,Two PCs intermittently lose connectivity,show arp: same IP maps to changing MAC addresses,Duplicate IP address detected,Layer 2/3,IP Addressing,High
+C013,SVI,VLAN exists but hosts cannot use the router-on-a-stick gateway,show ip interface brief: Gi0/0.40 is up/down,Subinterface is not operational,Layer 3,Inter-VLAN Routing,High
+C014,Native VLAN,Trunk shows native VLAN mismatch warning,"show interfaces trunk: local native VLAN 99, remote native VLAN 1",Native VLAN mismatch,Layer 2,Trunk,Medium
+C015,OSPF,Router has neighbors but remote network is absent,show ip ospf neighbor: FULL; show ip route ospf: no 10.60.0.0/24,Remote network is not being advertised by OSPF,Layer 3,OSPF,High
+C016,Static Route,Branch router cannot reach headquarters LAN,show ip route 10.1.0.0: % Network not in table,Static route to headquarters is missing,Layer 3,Static Routing,High
+C017,ACL,SSH management works from one subnet but not another,show access-lists: permit tcp 10.1.1.0/24 any eq 22 only,ACL permits SSH from only one source subnet,Layer 4,ACL,Medium
+C018,DHCP Relay,Remote VLAN has no DHCP leases but server is reachable,show run interface vlan 60: no ip helper-address,DHCP relay address is missing,Layer 3,DHCP Relay,High
+C019,DNS,Internal hostname resolves to an old server address,nslookup intranet.local: 10.0.0.50; current server is 10.0.0.60,Stale DNS record,Layer 7,DNS,Medium
+C020,NAT,Server replies never return to inside client after port translation,show ip nat translations: inside local 10.0.5.20 maps to wrong global address,Incorrect NAT translation rule,Layer 3,NAT,High
+C021,Wireless,Guest users can ping an internal database server,show access-lists: guest-to-inside ACL has no deny rule,Guest isolation ACL is missing,Layer 3/4,Wireless Security,Critical
+C022,VLAN,Voice phones get data VLAN addresses,show interfaces Gi0/8 switchport: access VLAN 10; voice VLAN not configured,Voice VLAN is missing,Layer 2,Voice VLAN,Medium
+C023,Interface,Link remains down after cable replacement,show interfaces Gi0/5: line protocol down; speed/duplex forced differently on peer,Speed/duplex mismatch,Layer 1/2,Interface,Medium
+C024,Routing,Default route exists but router still cannot reach internet,show ip route 0.0.0.0: next hop points to old ISP address,Default route points to stale next hop,Layer 3,Default Route,High
+C025,ACL,Ping works but application connection fails,show access-lists: ICMP permitted; TCP 443 denied,ACL permits ICMP but blocks HTTPS,Layer 4,ACL,Medium
+C026,DHCP,Only clients on one switch receive addresses,show ip dhcp pool: pool exhausted; 100 addresses used,DHCP pool is exhausted,Layer 3,DHCP,Medium
+C027,VLAN,New switch port cannot join expected department network,show vlan brief: department VLAN 70 exists; Gi0/12 remains in VLAN 1,Port is assigned to the wrong VLAN,Layer 2,VLAN,Medium
+C028,Routing,Traffic follows an unexpected path after a link change,show ip route 10.90.0.0: more specific static route overrides preferred path,More specific static route is taking precedence,Layer 3,Routing,Medium
+C029,Wireless,Wireless clients associate but receive no IP address,WLC/SSID notes: SSID maps to VLAN 80; DHCP scope exists for VLAN 81,SSID is mapped to the wrong VLAN,Layer 2/3,Wireless,High
+C030,ACL,Server is reachable from LAN but not from management subnet,show access-lists: deny ip 10.99.0.0/24 host 10.10.10.10,ACL denies management subnet access,Layer 3,ACL,High

@@ -1,0 +1,36 @@
+
+ID     Confidence  Match   Root Cause
+------------------------------------------------------------------------------------------
+C001   high         YES    VLAN 20 is missing — create it and assign the port
+C002   high         YES    PC default gateway is in a different subnet than its IP address
+C003   high         YES    DHCP pool uses the wrong network — pool subnet does not match SVI
+C004   high         YES    PC is pointing to an incorrect DNS server
+C005   high         YES    Missing route to remote LAN — add a static or dynamic route entry
+C006   high         YES    ACL is blocking required TCP traffic
+C007   high         YES    NAT/PAT is configured on the wrong outside interface
+C008   high         YES    Default route is missing on the gateway
+C009   high         YES    Interface is administratively down — use 'no shutdown'
+C010   high         YES    VLAN 30 is missing from the trunk allowed list
+C011   high         YES    Subnet mask is incorrect — should be /24 per design
+C012   high         YES    Duplicate IP address detected — two hosts share the same IP
+C013   high         YES    Subinterface is up but line protocol is down — check encapsulatio
+C014   high         YES    Native VLAN mismatch on trunk link
+C015   high         YES    Remote network is not being advertised by OSPF — check network st
+C016   high         YES    Static route to the remote network is missing
+C017   high         YES    ACL only permits SSH from a limited source — others are blocked
+C018   high         YES    DHCP relay/helper address is missing on the SVI
+C019   high         YES    DNS record is stale — update the DNS server entry
+C020   high         YES    NAT translation entry maps to an incorrect global address
+C021   high         YES    Guest isolation ACL is missing — guest traffic is unrestricted
+C022   high         YES    Voice VLAN is missing on the switch port
+C023   high         YES    Speed or duplex mismatch between connected devices
+C024   high         YES    Default route next-hop is stale — points to old ISP address
+C025   high         YES    ACL allows ICMP but blocks application TCP traffic
+C026   high         YES    DHCP address pool is exhausted — expand the pool or reduce leases
+C027   high         YES    Switch port is assigned to wrong VLAN
+C028   high         YES    More specific static route is taking precedence
+C029   high         YES    Wireless SSID is mapped to the wrong VLAN
+C030   high         YES    ACL denies management subnet access
+------------------------------------------------------------------------------------------
+Evaluation match: 30/30 (100.0%)
+Note: this is a dataset-level rule-based evaluation, not a claim of real-world diagnostic accuracy.

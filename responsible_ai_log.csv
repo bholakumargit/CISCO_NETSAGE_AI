@@ -1,0 +1,11 @@
+case_id,reviewer,status,ai_diagnosis,human_correction,reason
+C006,Network Reviewer 1,Edited,ACL is blocking required TCP traffic,Confirmed the ACL blocks HTTP specifically; verify ACL direction before changing it,Diagnosis was correct at a high level but needed protocol and direction verification.
+C015,Network Reviewer 1,Edited,Remote network is not being advertised by OSPF — check network stmt,Verify the OSPF network statement and area configuration before changing it,Human review narrowed the verification step.
+C020,Network Reviewer 2,Edited,NAT translation entry maps to an incorrect global address,Inspect the NAT rule and inside/outside interface definitions before modifying the translation,The AI identified the symptom but needed configuration-level verification.
+C025,Network Reviewer 2,Edited,ACL permits ICMP but blocks application TCP traffic,"Verify the ACL entry, interface direction, and HTTPS requirement before editing",The original diagnosis was broad; human review confirmed HTTPS-specific blocking.
+C030,Network Reviewer 3,Edited,ACL denies management subnet access,Confirm the ACL is applied to the management interface in the correct direction before editing the rule,Human review required interface and direction confirmation.
+C001,Network Reviewer 1,Accepted,VLAN 20 is missing — create it and assign the port,No correction required,Evidence directly supports the diagnosis.
+C002,Network Reviewer 1,Accepted,PC default gateway is in a different subnet than its IP address,No correction required,Address and gateway evidence agree.
+C003,Network Reviewer 2,Accepted,DHCP pool uses the wrong network — pool subnet does not match SVI,No correction required,DHCP pool and SVI networks clearly conflict.
+C004,Network Reviewer 2,Accepted,PC is pointing to an incorrect DNS server,No correction required,Host DNS setting does not match the configured DNS service.
+C005,Network Reviewer 3,Accepted,Missing route to remote LAN — add a static or dynamic route entry,No correction required,Routing table evidence directly shows the missing route.
